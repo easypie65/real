@@ -1,0 +1,206 @@
+import React, { useState, useEffect } from 'react';
+import { Eye, Camera, Ruler, Calculator } from 'lucide-react';
+
+export default function InteractiveTriangleDiagram() {
+  const [eyeHeight, setEyeHeight] = useState(1.7);
+  const [angle, setAngle] = useState(35);
+  const [buildingHeight, setBuildingHeight] = useState(0);
+
+  // 고정 거리
+  const distance = 6.5;
+
+  // 높이 계산
+  useEffect(() => {
+    const angleInRadians = (angle * Math.PI) / 180;
+    const height = eyeHeight + distance * Math.tan(angleInRadians);
+    setBuildingHeight(height);
+  }, [eyeHeight, angle]);
+
+  return (
+    <div className="w-full max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-lg">
+      {/* 제목 */}
+      <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
+        📐 삼각법 건물 높이 측정 원리
+      </h2>
+
+      {/* SVG 다이어그램 */}
+      <div className="mb-6">
+        <svg viewBox="0 0 600 400" className="w-full h-auto border rounded-lg">
+          {/* 배경 (하늘) */}
+          <rect width="600" height="300" fill="#e0f2fe"/>
+          
+          {/* 지면 */}
+          <rect x="0" y="300" width="600" height="100" fill="#22c55e" opacity="0.8"/>
+          
+          {/* 건물 */}
+          <rect x="450" y="100" width="80" height="200" fill="#ef4444" opacity="0.8" stroke="#dc2626" strokeWidth="2"/>
+          
+          {/* 건물 창문들 */}
+          <rect x="460" y="120" width="15" height="20" fill="#1e40af" opacity="0.7"/>
+          <rect x="480" y="120" width="15" height="20" fill="#1e40af" opacity="0.7"/>
+          <rect x="500" y="120" width="15" height="20" fill="#1e40af" opacity="0.7"/>
+          <rect x="460" y="160" width="15" height="20" fill="#1e40af" opacity="0.7"/>
+          <rect x="480" y="160" width="15" height="20" fill="#1e40af" opacity="0.7"/>
+          <rect x="500" y="160" width="15" height="20" fill="#1e40af" opacity="0.7"/>
+          <rect x="460" y="200" width="15" height="20" fill="#1e40af" opacity="0.7"/>
+          <rect x="480" y="200" width="15" height="20" fill="#1e40af" opacity="0.7"/>
+          <rect x="500" y="200" width="15" height="20" fill="#1e40af" opacity="0.7"/>
+          
+          {/* 관측자 (사람) */}
+          <circle cx="185" cy="280" r="8" fill="#fbbf24"/>
+          <rect x="180" y="285" width="10" height="15" fill="#3b82f6"/>
+          <line x1="185" y1="290" x2="175" y2="305" stroke="#3b82f6" strokeWidth="2"/>
+          <line x1="185" y1="290" x2="195" y2="305" stroke="#3b82f6" strokeWidth="2"/>
+          
+          {/* 눈높이 표시선 (수평선) */}
+          <line x1="185" y1="275" x2="450" y2="275" stroke="#10b981" strokeWidth="2" strokeDasharray="5,5"/>
+          
+          {/* 시선 (앙각선) */}
+          <line x1="185" y1="275" x2="450" y2="100" stroke="#ef4444" strokeWidth="3"/>
+          
+          {/* 수직선 (건물 높이) */}
+          <line x1="450" y1="100" x2="450" y2="300" stroke="#1f2937" strokeWidth="2"/>
+          
+          {/* 거리선 (6.5m) */}
+          <line x1="185" y1="320" x2="450" y2="320" stroke="#6366f1" strokeWidth="2"/>
+          
+          {/* 직각 표시 */}
+          <rect x="435" y="260" width="15" height="15" fill="none" stroke="#1f2937" strokeWidth="2"/>
+          
+          {/* 각도 호 */}
+          <path d="M 215 275 A 30 30 0 0 0 208 255" fill="none" stroke="#f59e0b" strokeWidth="3"/>
+          
+          {/* 라벨들 */}
+          <text x="317" y="340" textAnchor="middle" className="text-sm font-bold fill-blue-600">6.5m (고정)</text>
+          <text x="225" y="265" className="text-sm font-bold fill-orange-500">{angle}°</text>
+          <text x="425" y="190" className="text-sm font-bold fill-red-600">H</text>
+          <text x="425" y="205" className="text-xs fill-red-600">{buildingHeight.toFixed(1)}m</text>
+          <text x="300" y="270" className="text-xs fill-green-600">눈높이: {eyeHeight}m</text>
+          <text x="185" y="325" textAnchor="middle" className="text-xs font-bold fill-blue-600">관측자</text>
+        </svg>
+      </div>
+
+      {/* 변수 입력 섹션 */}
+      <div className="bg-gray-50 rounded-lg p-6">
+        <h3 className="text-lg font-bold mb-4 flex items-center">
+          <Calculator className="w-5 h-5 mr-2" />
+          변수 입력 및 계산
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          {/* 눈높이 입력 */}
+          <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+            <label className="flex items-center font-medium text-green-700 mb-2">
+              <Eye className="w-4 h-4 mr-2" />
+              눈높이
+            </label>
+            <input
+              type="number"
+              value={eyeHeight}
+              onChange={(e) => setEyeHeight(parseFloat(e.target.value) || 0)}
+              step="0.1"
+              min="1.0"
+              max="2.5"
+              className="w-full p-2 border border-green-300 rounded text-center font-bold text-green-800"
+            />
+            <div className="text-xs text-green-600 mt-1 text-center">미터(m)</div>
+          </div>
+
+          {/* 각도 입력 */}
+          <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
+            <label className="flex items-center font-medium text-orange-700 mb-2">
+              <Camera className="w-4 h-4 mr-2" />
+              측정 각도
+            </label>
+            <input
+              type="number"
+              value={angle}
+              onChange={(e) => setAngle(parseInt(e.target.value) || 0)}
+              step="1"
+              min="1"
+              max="89"
+              className="w-full p-2 border border-orange-300 rounded text-center font-bold text-orange-800"
+            />
+            <div className="text-xs text-orange-600 mt-1 text-center">도(°)</div>
+          </div>
+
+          {/* 거리 (고정) */}
+          <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+            <label className="flex items-center font-medium text-blue-700 mb-2">
+              <Ruler className="w-4 h-4 mr-2" />
+              측정 거리
+            </label>
+            <input
+              type="number"
+              value={distance}
+              disabled
+              className="w-full p-2 border border-blue-300 rounded text-center font-bold text-blue-800 bg-blue-100"
+            />
+            <div className="text-xs text-blue-600 mt-1 text-center">미터(m) - 고정</div>
+          </div>
+        </div>
+
+        {/* 계산 과정 */}
+        <div className="bg-white p-4 rounded-lg border-2 border-purple-200">
+          <h4 className="font-bold text-purple-700 mb-3">🧮 계산 과정</h4>
+          <div className="space-y-2 font-mono text-sm">
+            <div className="text-gray-700">
+              높이 = 눈높이 + 6.5 × tan(각도)
+            </div>
+            <div className="text-gray-600">
+              높이 = {eyeHeight} + 6.5 × tan({angle}°)
+            </div>
+            <div className="text-gray-600">
+              높이 = {eyeHeight} + 6.5 × {Math.tan((angle * Math.PI) / 180).toFixed(3)}
+            </div>
+            <div className="text-xl font-bold text-purple-600 border-t pt-2">
+              높이 = {buildingHeight.toFixed(1)} m
+            </div>
+          </div>
+        </div>
+
+        {/* 측정 상태 */}
+        <div className="mt-4 text-center">
+          {angle < 15 && (
+            <div className="text-red-600 text-sm">⚠️ 각도가 너무 낮습니다 (부정확할 수 있음)</div>
+          )}
+          {angle > 60 && (
+            <div className="text-orange-600 text-sm">⚠️ 각도가 너무 높습니다 (부정확할 수 있음)</div>
+          )}
+          {angle >= 15 && angle <= 60 && (
+            <div className="text-green-600 text-sm">✅ 적절한 측정 각도입니다</div>
+          )}
+        </div>
+      </div>
+
+      {/* 사용 안내 */}
+      <div className="mt-6 bg-blue-50 p-4 rounded-lg">
+        <h4 className="font-bold text-blue-800 mb-2">📋 사용 방법</h4>
+        <div className="text-sm text-blue-700 space-y-1">
+          <p>1. 본인의 눈높이를 정확히 측정해서 입력하세요</p>
+          <p>2. 스마트폰 각도계로 건물 꼭대기까지의 앙각을 측정하세요</p>
+          <p>3. 반드시 건물로부터 6.5m 떨어진 곳에서 측정하세요</p>
+          <p>4. 실시간으로 계산된 건물 높이를 확인하세요</p>
+        </div>
+      </div>
+
+      {/* 다음 활동 링크 */}
+      <div className="mt-6 bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-lg border-2 border-green-200">
+        <h4 className="font-bold text-green-800 mb-3 text-center">🎯 다음 활동</h4>
+        <div className="text-center">
+          <a 
+            href="https://student.amplify.com/join/#/CQR6U9?lang=ko" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
+          >
+            📚 Amplify 활동으로 이동하기
+          </a>
+        </div>
+        <div className="text-sm text-green-700 text-center mt-2">
+          삼각법을 더 자세히 배워보세요!
+        </div>
+      </div>
+    </div>
+  );
+}

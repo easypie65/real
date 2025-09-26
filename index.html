@@ -71,12 +71,24 @@ export default function InteractiveTriangleDiagram() {
           <path d="M 215 275 A 30 30 0 0 0 208 255" fill="none" stroke="#f59e0b" strokeWidth="3"/>
           
           {/* 라벨들 */}
-          <text x="317" y="340" textAnchor="middle" className="text-sm font-bold fill-blue-600">6.5m (고정)</text>
-          <text x="225" y="265" className="text-sm font-bold fill-orange-500">{angle}°</text>
-          <text x="425" y="190" className="text-sm font-bold fill-red-600">H</text>
-          <text x="425" y="205" className="text-xs fill-red-600">{buildingHeight.toFixed(1)}m</text>
-          <text x="300" y="270" className="text-xs fill-green-600">눈높이: {eyeHeight}m</text>
-          <text x="185" y="325" textAnchor="middle" className="text-xs font-bold fill-blue-600">관측자</text>
+          <text x="317" y="340" textAnchor="middle" className="text-sm font-bold fill-blue-600">
+            6.5m (고정)
+          </text>
+          <text x="225" y="265" className="text-sm font-bold fill-orange-500">
+            {angle}°
+          </text>
+          <text x="425" y="190" className="text-sm font-bold fill-red-600">
+            H
+          </text>
+          <text x="425" y="205" className="text-xs fill-red-600">
+            {buildingHeight.toFixed(1)}m
+          </text>
+          <text x="300" y="270" className="text-xs fill-green-600">
+            눈높이: {eyeHeight}m
+          </text>
+          <text x="185" y="325" textAnchor="middle" className="text-xs font-bold fill-blue-600">
+            관측자
+          </text>
         </svg>
       </div>
 
@@ -200,6 +212,10 @@ export default function InteractiveTriangleDiagram() {
         <div className="text-sm text-green-700 text-center mt-2">
           삼각법을 더 자세히 배워보세요!
         </div>
+      </div>
+    </div>
+  );
+}
       </div>
     </div>
   );
